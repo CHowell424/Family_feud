@@ -1,23 +1,25 @@
-import logo from './logo.svg';
+import data from './questions.json';
 import './App.css';
+import { useEffect, useState } from 'react';
+import Board from './components/board';
+import { useParams } from 'react-router';
 
 function App() {
+  const {number} = useParams();
+  const [current, setcurrent]=useState(data[number]);
+  const [display, setDisplay] = useState(<div></div>)
+  const click = (event)=>{
+    event.preventDefault();
+    setcurrent(data[data.indexOf(current)+1])
+  }
+
+  useEffect(()=>{
+    setDisplay(<div></div>)
+    setDisplay(<Board current={current} setcurrent={setcurrent}/>)
+  },[current])
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {display}
     </div>
   );
 }
